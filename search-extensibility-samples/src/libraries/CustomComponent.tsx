@@ -2,7 +2,7 @@ import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 import { BaseWebComponent } from '@pnp/modern-search-extensibility';
 import { useTheme, Link } from '@fluentui/react';
-import * as DOMPurify from 'dompurify';
+import DOMPurify from 'dompurify';
 import { SelectLanguage } from './SelectLanguage';
 import { Globals, Language } from './Globals';
 import './CustomComponent.scss'

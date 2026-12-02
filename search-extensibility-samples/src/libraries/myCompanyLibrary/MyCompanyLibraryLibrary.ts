@@ -30,8 +30,22 @@ import { Globals, Language } from "../Globals";
 import { NewsArticleWebComponent } from "../NewsArticle/NewsArticle";
 import { NewsArticleLayout } from "../NewsArticle/NewsArticleLayout";
 
+function getHtmlTemplateContent(templateModule: unknown): string {
+  if (typeof templateModule === "string") {
+    return templateModule;
+  }
+
+  if (templateModule !== null && typeof templateModule === "object" && "default" in templateModule) {
+    const defaultContent = (templateModule as { default?: unknown }).default;
+    if (typeof defaultContent === "string") {
+      return defaultContent;
+    }
+  }
+
+  throw new Error("The HTML template module did not export a string.");
+}
+
 export class MyCompanyLibraryLibrary implements IExtensibilityLibrary {
-  
 
   public static readonly serviceKey: ServiceKey<MyCompanyLibraryLibrary> =
   ServiceKey.create<MyCompanyLibraryLibrary>('SPFx:MyCustomLibraryComponent', MyCompanyLibraryLibrary);
@@ -64,7 +78,7 @@ export class MyCompanyLibraryLibrary implements IExtensibilityLibrary {
         key: 'CustomLayoutHandlebars',
         type: LayoutType.Results,
         renderType: LayoutRenderType.Handlebars,
-        templateContent: require('../JobOpportunity.results.html'),
+        templateContent: getHtmlTemplateContent(require('../JobOpportunity.results.html')),
         serviceKey: ServiceKey.create<ILayout>('PnP:CustomLayoutHandlebars', CustomLayout),
       },
       {
@@ -100,7 +114,7 @@ export class MyCompanyLibraryLibrary implements IExtensibilityLibrary {
         key: 'CustomLayoutNewsArticle',
         type: LayoutType.Results,
         renderType: LayoutRenderType.Handlebars,
-        templateContent: require('../NewsArticle/NewsArticle.results.html'),
+        templateContent: getHtmlTemplateContent(require('../NewsArticle/NewsArticle.results.html')),
         serviceKey: ServiceKey.create<ILayout>('PnP:NewsArticleHandlebars', NewsArticleLayout)
       }
     ];
