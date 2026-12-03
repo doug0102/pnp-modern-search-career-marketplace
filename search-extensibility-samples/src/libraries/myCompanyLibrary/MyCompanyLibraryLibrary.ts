@@ -29,6 +29,7 @@ import { SelectLanguage } from "../SelectLanguage";
 import { Globals, Language } from "../Globals";
 import { NewsArticleWebComponent } from "../NewsArticle/NewsArticle";
 import { NewsArticleLayout } from "../NewsArticle/NewsArticleLayout";
+import { LoadingSpinnerWebComponent } from '../LoadingSpinner';
 
 function getHtmlTemplateContent(templateModule: unknown): string {
   if (typeof templateModule === "string") {
@@ -129,6 +130,10 @@ export class MyCompanyLibraryLibrary implements IExtensibilityLibrary {
       {
         componentName: 'news-article-card',
         componentClass: NewsArticleWebComponent
+      },
+      {
+        componentName: 'loading-spinner',
+        componentClass: LoadingSpinnerWebComponent
       }
     ];
   }

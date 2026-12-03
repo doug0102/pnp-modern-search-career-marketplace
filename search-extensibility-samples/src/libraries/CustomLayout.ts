@@ -53,7 +53,7 @@ export enum PropertyPaneProps {
 export class CustomLayout extends BaseLayout<ICustomLayoutProperties> {
 
     public onInit(): void {
-        this.properties.selectedLanguage = this.properties.selectedLanguage !== null ? this.properties.selectedLanguage : Language.English;
+        this.properties.selectedLanguage = this.properties.selectedLanguage || Language.English;
         Globals.setLanguage(this.properties.selectedLanguage);
         Globals.jobOpportunityPageUrl = this.properties.jobOpportunityPageUrl;
         this.getJobTypes();

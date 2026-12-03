@@ -19,11 +19,11 @@ export class Globals {
 
     public static setLanguage(lang: string): void {
         if (lang) {
-            lang = lang.toLowerCase();
-            if (lang === Language.English || lang === 'en') {
+            lang = lang.trim().toLowerCase();
+            if (lang === Language.English.toLowerCase() || lang === 'en') {
                 this._language = Language.English;
             }
-            else if (lang === Language.French || lang === 'fr') {
+            else if (lang === Language.French.toLowerCase() || lang === 'fr') {
                 this._language = Language.French;
             }
             else {
