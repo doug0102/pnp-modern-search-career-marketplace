@@ -4,7 +4,7 @@ import { BaseWebComponent } from '@pnp/modern-search-extensibility';
 import * as ReactDOM from 'react-dom';
 import './NewsArticle.css';
 import { Link } from '@fluentui/react';
-import { Globals, Language } from "../Globals";
+import { Events, Globals, Language } from "../Globals";
 
 export interface INewsArticleProps {
     path?: string;                      // Link to the news post
@@ -125,18 +125,35 @@ const NewsArticleComponent: React.FC<INewsArticleProps> = (props) => {
 
 export class NewsArticleWebComponent extends BaseWebComponent {
 
+    private _languageChangeTimeout: ReturnType<typeof setTimeout> | undefined;
+    
+    private _onLanguageChange(): void {
+        if (this._languageChangeTimeout)
+            clearTimeout(this._languageChangeTimeout);
+
+        this._languageChangeTimeout = setTimeout(() => {
+            console.log('Language changed, re-rendering...');
+            this.render();
+        }, 50);
+    };
+
     public constructor() {
         super();
     }
 
     public async connectedCallback() {
+        window.addEventListener(Events.LanguageChange, this._onLanguageChange);
+        this.render();
+    }
 
+    protected render(): void {
         let props = this.resolveAttributes();
         const NewsArticleCard = <NewsArticleComponent {...props} />;
         ReactDOM.render(NewsArticleCard, this);
-    }    
+    }
 
     protected onDispose(): void {
+        window.removeEventListener(Events.LanguageChange, this._onLanguageChange);
         ReactDOM.unmountComponentAtNode(this);
     }
 }

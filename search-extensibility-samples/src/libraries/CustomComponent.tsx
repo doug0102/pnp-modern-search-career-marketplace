@@ -4,7 +4,7 @@ import { BaseWebComponent } from '@pnp/modern-search-extensibility';
 import { useTheme, Link } from '@fluentui/react';
 import DOMPurify from 'dompurify';
 import { SelectLanguage } from './SelectLanguage';
-import { Globals, Language } from './Globals';
+import { Events, Globals, Language } from './Globals';
 import './CustomComponent.scss'
 
 export interface ICustomComponentProps {
@@ -215,7 +215,24 @@ const JobCardComponent: React.FC<ICustomComponentProps> = (props) => {
 
 export class MyCustomComponentWebComponent extends BaseWebComponent {
 
+    private _languageChangeTimeout: ReturnType<typeof setTimeout> | undefined;
+
+    private _onLanguageChange(): void {
+        if (this._languageChangeTimeout)
+            clearTimeout(this._languageChangeTimeout);
+
+        this._languageChangeTimeout = setTimeout(() => {
+            console.log('Language changed, re-rendering...');
+            this.render(this.getProps());
+        }, 50);
+    };
+
     public async connectedCallback() {
+        window.addEventListener(Events.LanguageChange, this._onLanguageChange);
+        this.render(this.getProps());
+    }
+
+    protected getProps(): ICustomComponentProps {
         const attr = (name: string): string | undefined => this.getAttribute(name) ?? undefined;
 
         const deadlineAttr = attr('application-deadline-date');
@@ -242,10 +259,15 @@ export class MyCustomComponentWebComponent extends BaseWebComponent {
             applyEmail: attr('apply-email')
         };
 
+        return props;
+    }
+
+    protected render(props: ICustomComponentProps): void {
         ReactDOM.render(<JobCardComponent {...props} />, this);
     }
 
     protected onDispose(): void {
+        window.removeEventListener(Events.LanguageChange, this._onLanguageChange);
         ReactDOM.unmountComponentAtNode(this);
     }
 }

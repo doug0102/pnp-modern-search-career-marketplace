@@ -3,6 +3,10 @@ export enum Language {
     French = 'fr-FR'
 }
 
+export enum Events {
+  LanguageChange = 'gcx-pnp-lang-change',
+}
+
 export class Globals {
     public static jobOpportunityPageUrl: string;
     public static userDisplayName: string;
@@ -17,7 +21,7 @@ export class Globals {
         return this._language;
     }
 
-    public static setLanguage(lang: string): void {
+    public static setLanguage(lang: string, dispatchEvent: boolean = true): void {
         if (lang) {
             lang = lang.trim().toLowerCase();
             if (lang === Language.English.toLowerCase() || lang === 'en') {
@@ -30,6 +34,9 @@ export class Globals {
                 this._language = Language.English;
             }
         }
+
+        if (dispatchEvent) 
+            window.dispatchEvent(new Event(Events.LanguageChange));
     }
 
     public static getJobTypes(): string[] {
