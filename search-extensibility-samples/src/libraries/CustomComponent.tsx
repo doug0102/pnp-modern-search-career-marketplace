@@ -222,7 +222,6 @@ export class MyCustomComponentWebComponent extends BaseWebComponent {
             clearTimeout(this._languageChangeTimeout);
 
         this._languageChangeTimeout = setTimeout(() => {
-            console.log('Language changed, re-rendering...');
             this.render(this.getProps());
         }, 50);
     };
