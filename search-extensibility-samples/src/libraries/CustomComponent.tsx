@@ -149,7 +149,12 @@ const JobCardComponent: React.FC<ICustomComponentProps> = (props) => {
     const hasSearchQuery = !!Globals.searchQuery && Globals.searchQuery.trim().length > 0;
     const showSearchTermFound = hasSearchQuery && title.matchCount + description.matchCount === 0;
 
-    const expired = !props.applicationDeadlineDate || new Date() >= props.applicationDeadlineDate;
+    const now = new Date();
+    const msUntilDeadline = props.applicationDeadlineDate.getTime() - now.getTime();
+    const msTwoDays = 48 * 60 * 60 * 1000;
+
+    const expired = !props.applicationDeadlineDate || now >= props.applicationDeadlineDate;
+    const expiringSoon = msUntilDeadline > 0 && msUntilDeadline <= msTwoDays;
 
     return (
         <Link
@@ -159,12 +164,17 @@ const JobCardComponent: React.FC<ICustomComponentProps> = (props) => {
             id={'jobView-' + jobId}
         >
             <div
-                className={expired ? 'jobcard expiredJobCard' : 'jobcard'}
+                className={(expired || expiringSoon) ? 'jobcard expiredJobCard' : 'jobcard'}
                 style={{ border: `1px solid ${theme.palette.themePrimary}` }}
             >
                 {expired &&
                     <div className='expiredBanner'>
                         <p role="status" aria-live="polite">{strings.jobExpired}</p>
+                    </div>
+                }
+                {expiringSoon &&
+                    <div className='expiringSoonBanner'>
+                        <p role="status" aria-live="polite">{strings.expiringSoon}</p>
                     </div>
                 }
                 <div className="card-content">
@@ -224,7 +234,7 @@ export class MyCustomComponentWebComponent extends BaseWebComponent {
         this._languageChangeTimeout = setTimeout(() => {
             this.render(this.getProps());
         }, 50);
-    };
+    }
 
     public async connectedCallback() {
         window.addEventListener(Events.LanguageChange, this._onLanguageChange);

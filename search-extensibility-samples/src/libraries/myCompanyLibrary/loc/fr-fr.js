@@ -45,6 +45,7 @@ define([], function() {
         "articlesTitle": "Dernières actualités et articles",
         "articlesSearchTitle": "Parcourir les actualités et articles",
         "views": "vues",
-        "remote": "À distance"
+        "remote": "À distance",
+        "expiringSoon": "Se termine bientôt"
     }
 });

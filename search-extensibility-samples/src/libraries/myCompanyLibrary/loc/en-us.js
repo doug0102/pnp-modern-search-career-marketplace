@@ -45,6 +45,7 @@ define([], function() {
     "articlesTitle": "Latest news and articles",
     "articlesSearchTitle": "Browse news and articles",
     "views": "Views",
-    "remote": "Remote"
+    "remote": "Remote",
+    "expiringSoon": "Closing soon"
   }
 });

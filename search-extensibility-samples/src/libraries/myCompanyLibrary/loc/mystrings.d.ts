@@ -45,6 +45,7 @@ declare interface IMyCompanyLibraryLibraryStrings {
   articlesSearchTitle: string;
   views: string;
   remote: string;
+  expiringSoon: string;
 }
 
 declare module 'MyCompanyLibraryLibraryStrings' {

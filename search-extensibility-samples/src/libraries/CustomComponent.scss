@@ -194,6 +194,27 @@
     margin: 0;
 }
 
+.expiringSoonBanner {
+    width: calc(100% + 30px);
+    margin-left: -15px;
+    margin-bottom: 15px;
+    border-top: 8px solid  #E8C96A;
+    border-top-right-radius: 8px;
+    border-top-left-radius: 8px;
+    color: #664600;
+    font-weight: bold;
+    background-color: #FFF4CC;
+    height: 40px;
+    align-content: center;
+}
+
+.expiringSoonBanner p {
+    color: #664600;
+    text-align: center;
+    font-size: medium;
+    margin: 0;
+}
+
 /* Card content area */
 .card-content {
     flex-grow: 1;
